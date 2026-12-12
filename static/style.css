@@ -1,0 +1,11 @@
+:root { --pink: #e91e8c; --pink-muda: #fde4f1; --teks: #3a2230; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--pink-muda); color: var(--teks); }
+header { background: var(--pink); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+header a { color: white; text-decoration: none; margin-left: 16px; }
+header .logo { font-weight: bold; font-size: 1.3rem; margin-left: 0; }
+main { max-width: 720px; margin: 24px auto; background: white; padding: 24px; border-radius: 12px; }
+textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+.tombol, button { background: var(--pink); color: white; border: 0; padding: 10px 18px; border-radius: 8px; text-decoration: none; cursor: pointer; display: inline-block; font-size: 1rem; }
+.error { color: #c0392b; }
+.kartu { background: var(--pink-muda); padding: 12px 16px; border-radius: 8px; margin: 10px 0; }

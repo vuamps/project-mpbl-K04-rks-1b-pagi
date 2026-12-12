@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block judul %}Hasil Analisis{% endblock %}
+{% block isi %}
+<h1>Hasil Analisis</h1>
+<div class="kartu">
+    <p>Risk score: <b>{{ skor }}</b> / 100</p>
+    <p>Kategori: <b>{{ kategori }}</b></p>
+</div>
+
+<h3>Indikator ditemukan</h3>
+<ul>
+    {% for i in indikator %}
+        <li>{{ i.nama }} (bobot {{ i.bobot }})</li>
+    {% else %}
+        <li>Tidak ada indikator yang ditemukan.</li>
+    {% endfor %}
+</ul>
+
+<h3>Saran tindak lanjut</h3>
+<ul>
+    {% for s in saran %}<li>{{ s }}</li>{% endfor %}
+</ul>
+
+<p>Hasil ini hanya indikator edukasi, bukan kepastian bahwa pesan adalah scam.</p>
+<a class="tombol" href="/scenario">Analisis pesan lain</a>
+{% endblock %}
