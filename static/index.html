@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veriscan - Scan, Verify, Plan, Safety</title>
+<meta name="claude:search" content="Veriscan is an educational anti-scam website. You paste a suspicious SMS or link, or practice with 12 sample scam scenarios, and it shows risk indicators, a 0-100 risk score, and safe next steps. Pink receipt-style design. Similar to a phishing checker or scam detective quiz.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500;1,700&family=Dancing+Script:wght@500;600&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-go="s-home">Veriscan</a>
+  <div class="navr"><span class="navchip" id="pageChip" hidden></span><button id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</header>
+<nav id="menu" hidden>
+  <a href="#" data-go="s-home">Home</a>
+  <a href="#" data-go="s-input">Scenario Input</a>
+  <a href="#" data-go="s-sim-list">Simulation Case</a>
+  <a href="#" data-go="s-home" data-scroll="how">How it works</a>
+  <a href="#" id="menuFeedback">Give feedback</a>
+</nav>
+
+<!-- 1. HOME -->
+<section class="screen active" id="s-home">
+  <div class="pane-l">
+    <span class="chip">Anti-cyberscam education site</span>
+    <h1>Think before<br>you click !</h1>
+    <p>“Is this message or link a scam?”<br>Analyze the text message or link for scam signs. Veriscan will show what looks off,<br>how risky it is, and what should you do.</p>
+    <button class="btn gray" data-go="s-choose">Start to Analyse</button>
+  </div>
+  <div class="pane-r" id="how">
+    <h2 class="script">How it works</h2>
+    <div class="grid2">
+      <div class="tile pink"><b>Scan</b><small>Scan the message or link that you have.</small></div>
+      <div class="tile green"><b>Verify</b><small>Match with the indicators.</small></div>
+      <div class="tile green"><b>Plan</b><small>Find out the score and risk category.</small></div>
+      <div class="tile pink"><b>Safety</b><small>Follow safety guidelines.</small></div>
+    </div>
+    <p class="note heads"><b>Heads up!</b><br>Veriscan can’t confirm whether a message is a scam.<br>Think of these results as helpful hints to guide you.</p>
+  </div>
+</section>
+
+<!-- 2. CHOOSE METHOD -->
+<section class="screen" id="s-choose">
+  <div class="pane-l">
+    <h1>Spot something fishy? Check first, click later!</h1>
+    <p>Think of this result as a helpful signal rather than a verdict. It can point you in the right direction, but the final decision is yours.</p>
+    <p class="tip">Keep your OTP, PIN, and password to yourself. Don’t share them with anyone.</p>
+  </div>
+  <div class="pane-r">
+    <div class="card"><h3>Scenario Input</h3><p>Paste a message or link you want to check.</p>
+      <button class="btn outline" data-go="s-input">Check my message or link</button></div>
+    <div class="card mint"><h3>Simulation Case</h3><p>Test your scam radar. Pick a message, answer the question, and see how sharp you really are.</p>
+      <button class="btn outline" data-go="s-sim-list">Choose a scenario</button></div>
+  </div>
+</section>
+
+<!-- 3. SCENARIO INPUT -->
+<section class="screen" id="s-input">
+  <div class="pane-l">
+    <h1>Scenario Input</h1>
+    <div class="hearts">&#9829;&#9829;&#9829;&#9829;&#9829;</div>
+    <p>Paste the message or link you want to check.</p>
+    <p class="tip green">Leave it blank? Add a link or message to check!</p>
+  </div>
+  <div class="pane-r">
+    <div class="phone">
+      <div class="phone-top">Veriscan</div>
+      <div class="phone-body">
+        <span class="today">TODAY</span>
+        <div class="bubble">Hi! Paste the message or link you want to check ;)</div>
+        <div class="time" id="nowTime">11:00 am</div>
+        <textarea id="inputText" maxlength="500" placeholder="Example: Selamat! Kamu menang undian. Kirim kode OTP dan klik tautan sebelum 1 jam."></textarea>
+        <div class="count"><span id="count">0</span> / 500</div>
+        <p class="error" id="inputErr" role="alert"></p>
+      </div>
+    </div>
+    <button class="btn gray" id="btnAnalyze">Analyse the message or link</button>
+    <button class="btn soft" data-go="s-choose">Cancel</button>
+  </div>
+</section>
+
+<!-- 6. SIMULATION LIST -->
+<section class="screen" id="s-sim-list">
+  <div class="pane-l">
+    <h1>Simulation Case</h1>
+    <p>Pick a message, answer a question.</p>
+    <button class="btn gray" id="btnStartSim">Start to Analyse</button>
+    <button class="btn soft" data-go="s-choose">Cancel</button>
+  </div>
+  <div class="pane-r"><div id="scenarioList" class="list"></div></div>
+</section>
+
+<!-- 7. SIMULATION QUESTION -->
+<section class="screen" id="s-sim-q">
+  <div class="pane-l">
+    <h1 id="simTitle" class="upper">SCENARIO</h1>
+    <div class="hearts">&#9829;&#9829;&#9829;&#9829;&#9829;</div>
+    <p>We compare your answer to the correct label.</p>
+    <button class="btn pink" data-answer="yes">Yes, it’s suspicious</button>
+    <button class="btn outline" data-answer="no">No, it’s not suspicious at all</button>
+    <p class="error" id="simErr" role="alert"></p>
+  </div>
+  <div class="pane-r">
+    <div class="phone">
+      <div class="phone-top" id="simSender">Sender</div>
+      <div class="phone-body">
+        <span class="today">TODAY</span>
+        <div class="bubble" id="simText"></div>
+        <div class="bubble out">Do you think this message or link is suspicious?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 / 8. RESULT (dipakai Scenario Input & Simulation) -->
+<section class="screen" id="s-result">
+  <div class="pane-l">
+    <div class="paper">
+      <span class="sticker" id="rSticker">Done Analysing!</span>
+      <span class="tag">Scan results</span>
+      <small class="site">veriscan.id</small>
+      <p class="script" id="rLabel">Risk score</p>
+      <div class="big"><span id="rNum">0</span><span id="rMax"> / 100</span></div>
+      <span class="badge" id="rBadge"></span>
+      <p id="rAdvice1" class="small"></p>
+      <button class="btn view" data-go="s-receipt">View details</button>
+    </div>
+  </div>
+  <div class="pane-r">
+    <div class="panel">
+      <div class="catrow"><span class="cat"><small>Risk category</small><b id="rCat">HIGH</b></span><button class="chip dark" id="rFinish">Finish &amp; send feedback</button></div>
+      <h3 class="script">Indicators found</h3>
+      <ul class="ind" id="rInd"></ul>
+      <p class="gut" id="rGut" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 / 9. RECEIPT -->
+<section class="screen" id="s-receipt">
+  <div class="pane-c">
+    <div class="slot"></div>
+    <div class="receipt">
+      <h2 class="logo">Veriscan.</h2>
+      <p class="center tiny">SCAN RECEIPT - <span id="recDate"></span></p>
+      <div class="icons"><span><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16"/></svg>Scan</span><span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Verify</span><span><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Plan</span><span><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg>Safety</span></div>
+      <div class="row head"><span>ITEMS</span><span>POINTS</span></div>
+      <div id="recItems"></div>
+      <div class="row total"><span>TOTAL</span><span><b id="recTotal">0</b> / 100</span></div>
+      <div class="bar"><i id="recBar"></i></div>
+      <p class="cap" id="recCap"></p>
+      <div class="clsrow" id="recClsRow"><b class="tiny">CLASSIFICATION</b><div class="clsr"><p class="class" id="recClass"></p><small id="recFighter"></small></div></div>
+      <p class="tiny"><b>WHAT SHOULD YOU DO?</b></p>
+      <ul class="steps" id="recAdvice"></ul>
+      <div class="barcode"></div>
+      <p class="center tiny">VERISCAN</p>
+    </div>
+    <button class="btn pink up" id="btnFinish">Send feedback</button>
+    <button class="btn soft" data-go="s-choose">Analyze another</button>
+  </div>
+</section>
+
+<!-- 10. FEEDBACK MODAL -->
+<div id="modal" class="modal" hidden>
+  <div class="card feedback">
+    <span class="sticker">Feedback</span>
+    <button class="close" id="fbClose" aria-label="Close">&times;</button>
+    <div class="fbbody" id="fbForm">
+    <h2 class="title">Your thoughts matter to us</h2>
+    <p class="small">We’re always looking for ways to improve your experience. Take a moment and share your thoughts.</p>
+    <div class="stars" id="stars">
+      <button data-v="1">&#9733;</button><button data-v="2">&#9733;</button><button data-v="3">&#9733;</button><button data-v="4">&#9733;</button><button data-v="5">&#9733;</button>
+    </div>
+    <p class="tiny">1 = lacking, 5 = excellent</p>
+    <textarea id="fbText" maxlength="300" placeholder="What can we improve to make your experience better?"></textarea>
+    <p class="error" id="fbErr" role="alert"></p>
+    <button class="btn pink" id="btnFeedback">Submit feedback</button>
+    </div>
+    <div class="fbbody" id="fbThanks" hidden>
+      <h2 class="title">Thank you!</h2>
+      <div class="heart">&#9829;</div>
+      <p class="small">Your feedback has been sent. It helps us make Veriscan better for everyone.</p>
+      <p class="small">Stay alert, and think before you click.</p>
+    </div>
+  </div>
+  <p class="tiny">&#9829; Your feedback is used to help us improve Veriscan.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

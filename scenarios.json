@@ -1,0 +1,98 @@
+[
+ {
+  "id": 1,
+  "title": "Paket tertahan",
+  "teaser": "SMS tagihan biaya pengiriman",
+  "label": "tinggi",
+  "sender": "+62 8xx-xxxx-xxxx",
+  "text": "[INFO] Paket Anda tertahan. Bayar biaya Rp3.500 di http://cek-paket-id.example/bayar sebelum 24 jam atau paket dikembalikan."
+ },
+ {
+  "id": 2,
+  "title": "Hadiah undian",
+  "teaser": "Pesan pemenang dengan tautan klaim",
+  "label": "tinggi",
+  "sender": "+62 852-xxxx-7731",
+  "text": "SELAMAT!! Nomor Anda memenangkan hadiah Rp150.000.000 dari Undian Berhadiah Bank Nusa. Hubungi petugas via WhatsApp wa.me/628123456789 dan kirim kode OTP untuk klaim."
+ },
+ {
+  "id": 3,
+  "title": "Lowongan gaji tinggi",
+  "teaser": "Kerja dari rumah, gaji mudah",
+  "label": "tinggi",
+  "sender": "+62 878-xxxx-2210",
+  "text": "Lowongan kerja part time dari rumah, gaji Rp5 juta per minggu tanpa pengalaman. Daftar dulu, transfer biaya pendaftaran Rp150.000 ke rekening pribadi 1234567890 a.n. Siti. Chat Telegram t.me/kerjaonline88."
+ },
+ {
+  "id": 4,
+  "title": "Akun bank diblokir",
+  "teaser": "Verifikasi akun sekarang",
+  "label": "tinggi",
+  "sender": "BRI-INFO",
+  "text": "[BRI] Akun Anda diblokir. Segera verifikasi ke https://bri-verifikasi.com/login dan masukkan PIN serta password Anda sekarang juga."
+ },
+ {
+  "id": 5,
+  "title": "Investasi emas",
+  "teaser": "Janji untung besar tiap hari",
+  "label": "tinggi",
+  "sender": "+62 821-xxxx-5566",
+  "text": "Investasi emas digital, profit 30% per hari! Sudah terbukti ribuan member, cek testimoni di grup. Deposit minimal Rp500.000, bayar ke e-wallet pribadi. Slot terbatas, daftar sekarang!!"
+ },
+ {
+  "id": 6,
+  "title": "Kuota segera hangus",
+  "teaser": "Perpanjang kuota lewat tautan",
+  "label": "sedang",
+  "sender": "+62 813-xxxx-4408",
+  "text": "Kuota internet Anda akan segera hangus hari ini. Perpanjang di http://promo-kuota.xyz/perpanjang"
+ },
+ {
+  "id": 7,
+  "title": "Teman ganti nomor",
+  "teaser": "Minta transfer uang",
+  "label": "sedang",
+  "sender": "+62 856-xxxx-9901",
+  "text": "Hai, ini aku yg ganti nomor. Tolong transfer dulu Rp500.000 ya buat bayar tagihan, nanti aku ganti. Penting banget, buruan ya."
+ },
+ {
+  "id": 8,
+  "title": "HP gratis",
+  "teaser": "Klaim HP gratis lewat tautan",
+  "label": "sedang",
+  "sender": "+62 859-xxxx-3342",
+  "text": "Dapatkan HP gratis! Klik bit.ly/hp-gratis-01"
+ },
+ {
+  "id": 9,
+  "title": "Masalah pesanan",
+  "teaser": "Pesanan bermasalah, hubungi admin",
+  "label": "sedang",
+  "sender": "+62 877-xxxx-1180",
+  "text": "[Shopee] Pesanan kamu bermasalah. Hubungi admin lewat WhatsApp 0812-3456-7890 untuk penjelasan."
+ },
+ {
+  "id": 10,
+  "title": "Pesanan tiba",
+  "teaser": "Notifikasi pengiriman biasa",
+  "label": "rendah",
+  "sender": "Tokopedia",
+  "text": "Pesanan Anda tiba hari ini. Cek status resmi di aplikasi ya. Call center 14000."
+ },
+ {
+  "id": 11,
+  "title": "Promo akhir pekan",
+  "teaser": "Info diskon restoran",
+  "label": "rendah",
+  "sender": "RESTO-ABC",
+  "text": "Promo akhir pekan terbatas: diskon 20% semua menu. Info hubungi 14045. Terima kasih."
+ },
+ {
+  "id": 12,
+  "title": "Jadwal kuliah",
+  "teaser": "Perubahan jadwal kampus",
+  "label": "rendah",
+  "sender": "Akademik",
+  "text": "Reminder: jadwal kuliah besok diubah ke ruang B2. Mohon segera konfirmasi kehadiran. Info: akademik@kampus.ac.id"
+ }
+]
